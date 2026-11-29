@@ -58,8 +58,9 @@ and [existing-server guide](https://github.com/prls-co/postgres-shared/blob/main
 
 ## Workflow history retention
 
-The production Compose override sets the default namespace's retention to 180
-days on creation. Auto-setup skips existing namespaces. To apply the policy
+The base Compose service sets the default namespace's retention to 180
+days on creation. The disposable test override uses 24 hours. Auto-setup skips
+existing namespaces. To apply the policy
 to the existing production namespace, run these commands against the live service.
 
 ```sh

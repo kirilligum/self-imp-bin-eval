@@ -1,9 +1,7 @@
-# Include this override for production Temporal operations.
+# Shaman-only attachment. Include explicitly for production Temporal operations.
 # Isolated test stacks use the base file and never join this existing network.
 services:
   temporal:
-    environment:
-      DEFAULT_NAMESPACE_RETENTION: 180d
     networks:
       - default
       - agent-platform-control

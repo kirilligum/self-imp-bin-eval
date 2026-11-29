@@ -63,7 +63,7 @@ func TestTemporalFixtureAndSharedPersistenceAreIsolated(t *testing.T) {
 				require.Contains(t, temporal.Networks, "agent-platform-control")
 			} else {
 				require.Contains(t, model.Services, "postgres")
-				require.NotContains(t, temporal.Environment, "DEFAULT_NAMESPACE_RETENTION")
+				require.Equal(t, "24h", temporal.Environment["DEFAULT_NAMESPACE_RETENTION"])
 				require.Equal(t, "postgres", temporal.Environment["POSTGRES_SEEDS"])
 				require.Equal(t, "bin_eval", temporal.Environment["POSTGRES_USER"])
 				require.Equal(t, "false", temporal.Environment["SKIP_DB_CREATE"])

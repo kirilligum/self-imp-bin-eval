@@ -2,6 +2,7 @@ services:
   temporal:
     image: temporalio/auto-setup@sha256:d4cdc015d667ab5ccc3c6d1221a8792f4603c62378313db9391e47f0cb367305
     environment:
+      DEFAULT_NAMESPACE_RETENTION: 180d
       DB: postgres12
       DB_PORT: 5432
       POSTGRES_SEEDS: ${TEMPORAL_POSTGRES_HOST:?set existing Temporal database host}

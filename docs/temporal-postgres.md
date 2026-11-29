@@ -56,6 +56,23 @@ recovery certification. Exact receipts are owned by
 [Native auto-setup settings](https://github.com/temporalio/docker-builds/blob/main/docker-readme/auto-setup.md)
 and [existing-server guide](https://github.com/prls-co/postgres-shared/blob/main/docs/use-existing-postgres.md).
 
+## Workflow history retention
+
+The base Compose service sets the default namespace's retention to 180
+days on creation. The disposable test override uses 24 hours. Auto-setup skips
+existing namespaces. To apply the policy
+to the existing production namespace, run these commands against the live service.
+
+```sh
+docker exec compose-temporal-1 temporal operator namespace update -n default --retention 180d
+docker exec compose-temporal-1 temporal operator namespace describe -n default -o json
+```
+
+The response should report `workflowExecutionRetentionTtl` as `15552000s`.
+Temporal assigns the cleanup timer when an execution closes. Earlier closures
+keep their original timers. Operators can delete a closed history early with
+`temporal workflow delete` by specifying the namespace, workflow ID and run ID.
+
 ## Shared application database, 2026-10-18
 
 Bin Eval also uses native `BIN_EVAL_DATABASE_URL` on shared PG17. Its own
